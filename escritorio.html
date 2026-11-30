@@ -579,21 +579,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .principios b{font-size:17px}
 .principios span{font-size:15px;line-height:1.5;color:var(--cinza)}
 
-/* documentos por área */
-.docs{background:var(--papel)}
-.docs-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,6vw,90px);align-items:center}
-.docs-grid>*{min-width:0}
-.docs-card{background:#fff;border:1px solid var(--pedra-2);border-radius:var(--r);padding:10px 10px 28px;box-shadow:0 30px 60px -40px rgba(27,26,24,.35)}
-.dt-tabs{display:flex;gap:4px;background:var(--pedra);border-radius:8px;padding:4px;overflow-x:auto;scrollbar-width:none}
-.dt-tab{flex:1;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--cinza);cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
-.dt-tab[aria-selected="true"]{background:#fff;color:var(--carvao);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.dt-tab:focus-visible{outline:3px solid var(--ouro);outline-offset:1px}
-.dt-panel{padding:22px 20px 0}
-.dt-panel ul{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:4px}
-.dt-panel li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--pedra-2);font-size:16.5px}
-.dt-panel li:last-child{border-bottom:0}
-.ck{width:22px;height:22px;border-radius:5px;border:2px solid var(--ouro);flex:none;position:relative}
-.ck::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid var(--ouro-escuro);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 /* formulário: área */
 .area-pick{border:0;margin:18px 0 0;padding:0}
 .area-pick legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
@@ -623,10 +608,6 @@ ul,ol{margin:0;padding:0;list-style:none}
   .area-tile{text-align:left}
   .crim-grid{grid-template-columns:1fr}
   .principios ul{grid-template-columns:1fr 1fr;gap:26px 20px}
-  .docs-grid{grid-template-columns:1fr}
-  .docs-txt{text-align:center}
-  .dt-tab{flex:none}
-  .dt-panel .btn{width:100%}
   .areas .tiles{grid-template-columns:1fr}
   .areas .tiles>*,.areas .tiles>*:nth-child(4),.areas .tiles>*:nth-child(5){grid-column:auto}
   .scene{min-height:380px;order:-1;max-width:520px;margin:0 auto;width:100%}
@@ -934,39 +915,6 @@ ul,ol{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
-  <section class="sec docs" aria-labelledby="docs-t">
-    <div class="wrap docs-grid">
-      <div class="docs-txt">
-        <span class="kicker">Antes de falar com a gente</span>
-        <h2 class="h2" id="docs-t">O que separar para o primeiro contato</h2>
-        <p class="lead" style="margin-top:20px">Não precisa ter tudo. Fotos dos documentos já ajudam o advogado a entender o caso mais rápido.</p>
-      </div>
-      <div class="docs-card">
-        <div class="dt-tabs" role="tablist" aria-label="Áreas"><button class="dt-tab" role="tab" id="dt-trab" aria-controls="dp-trab" aria-selected="true" tabindex="0">Trabalhista</button><button class="dt-tab" role="tab" id="dt-prev" aria-controls="dp-prev" aria-selected="false" tabindex="-1">Previdenciário</button><button class="dt-tab" role="tab" id="dt-fam" aria-controls="dp-fam" aria-selected="false" tabindex="-1">Família</button><button class="dt-tab" role="tab" id="dt-civ" aria-controls="dp-civ" aria-selected="false" tabindex="-1">Cível</button><button class="dt-tab" role="tab" id="dt-crim" aria-controls="dp-crim" aria-selected="false" tabindex="-1">Criminal</button></div>
-        <div class="dt-panel" role="tabpanel" id="dp-trab" aria-labelledby="dt-trab">
-          <ul><li><span class="ck" aria-hidden="true"></span>Carteira de trabalho (física ou digital)</li><li><span class="ck" aria-hidden="true"></span>Contracheques e recibos</li><li><span class="ck" aria-hidden="true"></span>Termo de rescisão, se houver</li><li><span class="ck" aria-hidden="true"></span>Extrato do FGTS</li><li><span class="ck" aria-hidden="true"></span>Mensagens, escalas e fotos do trabalho</li></ul>
-          <a class="btn btn-verde" href="#contato" data-cta="docs-trab" data-area="Trabalhista"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
-        </div>
-        <div class="dt-panel" role="tabpanel" id="dp-prev" aria-labelledby="dt-prev" hidden>
-          <ul><li><span class="ck" aria-hidden="true"></span>Carta de decisão do INSS</li><li><span class="ck" aria-hidden="true"></span>Extrato do CNIS (Meu INSS)</li><li><span class="ck" aria-hidden="true"></span>Laudos, exames e atestados</li><li><span class="ck" aria-hidden="true"></span>Carteira de trabalho e carnês</li><li><span class="ck" aria-hidden="true"></span>Documentos pessoais e comprovante de endereço</li></ul>
-          <a class="btn btn-verde" href="#contato" data-cta="docs-prev" data-area="Previdenciário"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
-        </div>
-        <div class="dt-panel" role="tabpanel" id="dp-fam" aria-labelledby="dt-fam" hidden>
-          <ul><li><span class="ck" aria-hidden="true"></span>Certidões de casamento, nascimento ou óbito</li><li><span class="ck" aria-hidden="true"></span>Documentos dos bens (imóveis, veículos)</li><li><span class="ck" aria-hidden="true"></span>Comprovantes de renda e despesas</li><li><span class="ck" aria-hidden="true"></span>Acordos ou decisões anteriores</li><li><span class="ck" aria-hidden="true"></span>Dados dos filhos e dos herdeiros</li></ul>
-          <a class="btn btn-verde" href="#contato" data-cta="docs-fam" data-area="Família e Sucessões"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
-        </div>
-        <div class="dt-panel" role="tabpanel" id="dp-civ" aria-labelledby="dt-civ" hidden>
-          <ul><li><span class="ck" aria-hidden="true"></span>Contrato ou proposta assinada</li><li><span class="ck" aria-hidden="true"></span>Notas fiscais e comprovantes de pagamento</li><li><span class="ck" aria-hidden="true"></span>Protocolos de atendimento</li><li><span class="ck" aria-hidden="true"></span>Prints de conversas e e-mails</li><li><span class="ck" aria-hidden="true"></span>Extratos e faturas com a cobrança</li></ul>
-          <a class="btn btn-verde" href="#contato" data-cta="docs-civ" data-area="Cível"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
-        </div>
-        <div class="dt-panel" role="tabpanel" id="dp-crim" aria-labelledby="dt-crim" hidden>
-          <ul><li><span class="ck" aria-hidden="true"></span>Intimação, mandado ou boletim de ocorrência</li><li><span class="ck" aria-hidden="true"></span>Número do inquérito ou do processo</li><li><span class="ck" aria-hidden="true"></span>Documentos pessoais da pessoa envolvida</li><li><span class="ck" aria-hidden="true"></span>Nome da delegacia ou do fórum</li><li><span class="ck" aria-hidden="true"></span>Contato de testemunhas, se houver</li></ul>
-          <a class="btn btn-verde" href="#contato" data-cta="docs-crim" data-area="Criminal"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Enviar pelo WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec como" aria-labelledby="como-t">
     <div class="wrap como-grid">
       <div class="como-txt">
@@ -1163,25 +1111,5 @@ ul,ol{margin:0;padding:0;list-style:none}
 <script src="config.js"></script>
 <script src="app.js" defer></script>
 <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
-<script>
-(function () {
-  var tabs = [].slice.call(document.querySelectorAll('.dt-tab'));
-  function sel(t) {
-    tabs.forEach(function (x) {
-      var on = x === t;
-      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
-      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { sel(t); });
-    t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return; e.preventDefault();
-      var n = tabs[(i + d + tabs.length) % tabs.length]; sel(n); n.focus();
-    });
-  });
-})();
-</script>
 </body>
 </html>

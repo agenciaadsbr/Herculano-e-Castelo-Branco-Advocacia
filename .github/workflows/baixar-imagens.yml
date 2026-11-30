@@ -1,0 +1,29 @@
+# Baixa imagens listadas em .github/imagens.txt (linhas "URL destino") para o repositório.
+# Usado porque o ambiente de edição não acessa os CDNs de imagens geradas.
+name: Baixar imagens
+on:
+  push:
+    paths: ['.github/imagens.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar
+        run: |
+          mkdir -p assets/raw
+          while read -r url dest; do
+            [ -z "$url" ] && continue
+            curl -fsSL "$url" -o "assets/raw/$dest"
+            echo "ok $dest"
+          done < .github/imagens.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add assets/raw
+          git diff --cached --quiet || git commit -m "Imagens baixadas pelo workflow"
+          git push

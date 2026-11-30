@@ -38,4 +38,4 @@ Fotografias licenciadas do Freepik (licença do plano ADS BR, sem IA): 26265759 
 - `escritorio.html` → `/escritorio`: áreas Trabalhista, Previdenciário, Família e Sucessões, Cível e Criminal; leads gravados com `site='hcb-site'` e a área em `servico`.
 - `redirect-escritorio.html` → `/redirect-escritorio`: contagem de 3 s e WhatsApp com mensagem do site; tem GTM e a conversão Google Ads LEAD ADSBR.
 - O /dashboard mostra os dois (`sites` no config.js); o acesso do admin a `hcb-site` está em `lp_acessos`.
-- Pessoas das seções Cível, Família e Criminal do /escritorio (`assets/pessoa-*.webp`): personagens fictícios gerados com IA (Freepik). Previdenciário reutiliza `card-obra`.
+- Pessoas das seções do /escritorio (`assets/pessoa-*-640.webp`): personagens fictícios gerados com IA (Higgsfield, GPT Image), já com fundo transparente. Para baixar novas imagens geradas, liste "URL nome" em `.github/imagens.txt` e o workflow "Baixar imagens" grava em `assets/raw/`.

@@ -579,6 +579,27 @@ ul,ol{margin:0;padding:0;list-style:none}
 .principios b{font-size:17px}
 .principios span{font-size:15px;line-height:1.5;color:var(--cinza)}
 
+
+/* pessoas nas cenas das áreas */
+.has-p{min-height:560px;isolation:isolate}
+.has-p .pessoa{position:absolute;bottom:0;height:94%;width:auto;max-width:72%;object-fit:contain;object-position:bottom;z-index:1;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))}
+.pessoa-dir{right:2%}.pessoa-esq{left:2%}
+.has-p .pessoa{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+.has-p .halo{position:absolute;bottom:8%;width:74%;aspect-ratio:1;border-radius:50%;z-index:0;background:radial-gradient(circle,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,0) 70%)}
+.fam .has-p .halo{background:radial-gradient(circle,rgba(201,165,79,.28) 0%,rgba(201,165,79,.08) 45%,rgba(201,165,79,0) 70%)}
+.halo-dir{right:0}.halo-esq{left:0}
+.has-p .ring-p{position:absolute;bottom:10%;width:70%;aspect-ratio:1;z-index:0;color:var(--ouro);opacity:.55;transform:none;top:auto;left:auto}
+.ring-p svg{width:100%;height:100%}
+.ring-dir{right:2%}.ring-esq{left:2%}
+.has-p .carta,.has-p .contrato,.has-p .intimacao,.has-p .arvore{top:auto;bottom:5%;width:58%;z-index:2;font-size:12px;padding:20px 20px 18px}
+.p-dir .carta,.p-dir .contrato{left:0;right:auto}
+.p-esq .intimacao,.p-esq .arvore{right:0;left:auto}
+.has-p .intimacao b{font-size:28px}
+.has-p .contrato b,.has-p .carta b,.has-p .arvore b{font-size:19px}
+.has-p .bolha{z-index:3}
+.p-dir .bolha-1{left:0 !important;right:auto !important;top:6% !important;bottom:auto !important;transform:rotate(-2deg) !important}
+.p-esq .bolha-1{right:-2% !important;left:auto !important;top:2% !important;bottom:auto !important;transform:rotate(2deg) !important}
+.civ-scene.has-p .bolha-2{right:0;left:auto;bottom:-3%;top:auto}
 /* formulário: área */
 .area-pick{border:0;margin:18px 0 0;padding:0}
 .area-pick legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
@@ -623,6 +644,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:420px){
   .contrato,.intimacao{width:86%}
   .civ-scene .bolha-2{max-width:220px}
+}
+@media (max-width:979px){
+  .scene.has-p,.civ-scene.has-p,.crim-scene.has-p{min-height:540px}
+  .has-p .pessoa{height:76%;max-width:80%}
+  .has-p .halo{bottom:20%;width:84%}
+  .has-p .ring-p{bottom:22%;width:80%}
+  .has-p .carta,.has-p .contrato,.has-p .intimacao,.has-p .arvore{width:66%;bottom:0;padding:14px 14px 12px;font-size:11px}
+  .has-p .intimacao b{font-size:22px}
+  .has-p .contrato b,.has-p .carta b,.has-p .arvore b{font-size:16px}
+  .has-p .bolha{max-width:220px;font-size:13px;top:0 !important}
+  .civ-scene.has-p .bolha-2{display:none}
 }
 </style>
 </head>
@@ -797,7 +829,8 @@ ul,ol{margin:0;padding:0;list-style:none}
           <a class="btn btn-ouro" href="#contato" data-cta="previdenciario" data-area="Previdenciário"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Falar sobre meu benefício</a>
         </div>
       </div>
-      <div class="scene" aria-hidden="true">
+      <div class="scene has-p p-dir" aria-hidden="true">
+        <div class="halo halo-dir"></div><div class="ring ring-p ring-dir"><svg><use href="#ring"/></svg></div><img class="pessoa pessoa-dir" src="assets/card-obra-640.webp" width="640" height="739" alt="" loading="lazy" decoding="async">
         <div class="carta">
           <div class="topo"><span>Comunicação de decisão</span><span>Via do segurado</span></div>
           <b>Requerimento de benefício</b>
@@ -832,7 +865,8 @@ ul,ol{margin:0;padding:0;list-style:none}
           <a class="btn btn-ouro" href="#contato" data-cta="civel" data-area="Cível"><svg width="22" height="22" aria-hidden="true"><use href="#wa"/></svg>Conversar sobre meu caso</a>
         </div>
       </div>
-      <div class="civ-scene" aria-hidden="true">
+      <div class="civ-scene has-p p-dir" aria-hidden="true">
+        <div class="halo halo-dir"></div><div class="ring ring-p ring-dir"><svg><use href="#ring"/></svg></div><img class="pessoa pessoa-dir" src="assets/pessoa-civ-600.webp" width="592" height="752" alt="" loading="lazy" decoding="async">
         <div class="contrato">
           <b>Contrato de prestação de serviços</b>
           <span class="cl"><strong>Cláusula 3ª.</strong> O contratante pagará as parcelas na data de vencimento.</span>
@@ -848,7 +882,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
   <section class="sec fam" id="familia" aria-labelledby="fam-t">
     <div class="wrap crim-grid">
-      <div class="scene" aria-hidden="true">
+      <div class="scene has-p p-esq" aria-hidden="true">
+        <div class="halo halo-esq"></div><div class="ring ring-p ring-esq"><svg><use href="#ring"/></svg></div><img class="pessoa pessoa-esq" src="assets/pessoa-fam-600.webp" width="566" height="782" alt="" loading="lazy" decoding="async">
         <div class="arvore">
           <b>Inventário e partilha</b>
           <svg viewBox="0 0 320 150" fill="none" stroke="#B89A5B" stroke-width="1.6">
@@ -883,7 +918,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
   <section class="sec crim" id="criminal" aria-labelledby="crim-t">
     <div class="wrap crim-grid">
-      <div class="crim-scene" aria-hidden="true">
+      <div class="crim-scene has-p p-esq" aria-hidden="true">
+        <div class="halo halo-esq"></div><div class="ring ring-p ring-esq"><svg><use href="#ring"/></svg></div><img class="pessoa pessoa-esq" src="assets/pessoa-crim-600.webp" width="600" height="800" alt="" loading="lazy" decoding="async">
         <div class="intimacao">
           <div class="topo"><span>Polícia Civil</span><span>Via do intimado</span></div>
           <b>Intimação</b>

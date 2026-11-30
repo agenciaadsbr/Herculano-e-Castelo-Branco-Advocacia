@@ -557,6 +557,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fam .scene .bolha-1{right:-2%;left:auto;bottom:2%;top:auto;transform:rotate(2deg)}
 .fam .scene .bolha .from{color:#8A6A22}
 
+
+/* faixa de serviços em loop */
+.faixa{background:var(--ouro);color:var(--carvao);overflow:hidden;border-top:1px solid rgba(0,0,0,.15);border-bottom:1px solid rgba(0,0,0,.15)}
+.faixa-track{display:flex;width:max-content;animation:faixa 60s linear infinite}
+.faixa:hover .faixa-track{animation-play-state:paused}
+.faixa ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.faixa li{display:flex;align-items:center;gap:14px;padding:18px 26px;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(20px,2vw,26px);letter-spacing:.02em;white-space:nowrap}
+.faixa li i{width:10px;height:10px;border-radius:50%;flex:none}
+.faixa .d-t{background:var(--carvao)}.faixa .d-p{background:var(--musgo-2)}.faixa .d-f{background:#F7EEDC;box-shadow:inset 0 0 0 2px var(--fam)}.faixa .d-c{background:var(--azul)}.faixa .d-x{background:var(--bordo-2)}
+@keyframes faixa{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.faixa{overflow-x:auto}.faixa-track{animation:none}}
 /* formulário: área */
 .area-pick{border:0;margin:18px 0 0;padding:0}
 .area-pick legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
@@ -657,6 +668,13 @@ ul,ol{margin:0;padding:0;list-style:none}
       </div>
     </div>
   </section>
+
+  <div class="faixa" aria-label="Serviços do escritório">
+    <div class="faixa-track">
+      <ul><li><i class="d-t"></i>Rescisão não paga</li><li><i class="d-p"></i>Aposentadoria</li><li><i class="d-f"></i>Divórcio</li><li><i class="d-c"></i>Cobrança indevida</li><li><i class="d-x"></i>Prisão em flagrante</li><li><i class="d-t"></i>Trabalho sem carteira</li><li><i class="d-p"></i>BPC/LOAS</li><li><i class="d-f"></i>Inventário</li><li><i class="d-c"></i>Indenização por danos</li><li><i class="d-x"></i>Habeas corpus</li><li><i class="d-t"></i>Estabilidade da gestante</li><li><i class="d-p"></i>Auxílio-doença</li><li><i class="d-f"></i>Pensão alimentícia</li><li><i class="d-c"></i>Problemas com bancos</li><li><i class="d-x"></i>Defesa no inquérito</li><li><i class="d-p"></i>Pensão por morte</li><li><i class="d-f"></i>Guarda e convivência</li><li><i class="d-t"></i>Horas extras</li><li><i class="d-f"></i>União estável</li><li><i class="d-c"></i>Contratos e imóveis</li></ul>
+      <ul aria-hidden="true"><li><i class="d-t"></i>Rescisão não paga</li><li><i class="d-p"></i>Aposentadoria</li><li><i class="d-f"></i>Divórcio</li><li><i class="d-c"></i>Cobrança indevida</li><li><i class="d-x"></i>Prisão em flagrante</li><li><i class="d-t"></i>Trabalho sem carteira</li><li><i class="d-p"></i>BPC/LOAS</li><li><i class="d-f"></i>Inventário</li><li><i class="d-c"></i>Indenização por danos</li><li><i class="d-x"></i>Habeas corpus</li><li><i class="d-t"></i>Estabilidade da gestante</li><li><i class="d-p"></i>Auxílio-doença</li><li><i class="d-f"></i>Pensão alimentícia</li><li><i class="d-c"></i>Problemas com bancos</li><li><i class="d-x"></i>Defesa no inquérito</li><li><i class="d-p"></i>Pensão por morte</li><li><i class="d-f"></i>Guarda e convivência</li><li><i class="d-t"></i>Horas extras</li><li><i class="d-f"></i>União estável</li><li><i class="d-c"></i>Contratos e imóveis</li></ul>
+    </div>
+  </div>
 
   <section class="sec areas" aria-labelledby="areas-t">
     <div class="wrap">
